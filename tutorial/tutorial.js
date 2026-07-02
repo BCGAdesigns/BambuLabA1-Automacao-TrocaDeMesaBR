@@ -103,7 +103,7 @@ const SECTIONS = [
             {
                 num: 4, group: "Sistema elétrico",
                 title: "Remova os suportes das peças impressas",
-                text: "Remova com cuidado todos os suportes das peças impressas, sem se machucar nem danificar as peças.",
+                text: "Remova todos os suportes das peças impressas, com cuidado para não se machucar nem danificar as peças.",
                 images: [],
             },
             {
@@ -158,13 +158,13 @@ const SECTIONS = [
             {
                 num: 13, group: "Ejetor frontal",
                 title: "Monte o microswitch no suporte",
-                text: "Insira o microswitch no suporte, deixando a alavanca para fora. Alinhe os dois furos do microswitch com os furos do suporte, como no diagrama, e coloque dois parafusos M2,5×16. Empurre o fio do microswitch para dentro do suporte, garantindo que a capa do fio fique dentro. Prenda o fio com a presilha e fixe com um parafuso autoatarraxante M2×8.",
+                text: "Insira o microswitch no suporte, deixando a alavanca para fora. Alinhe os dois furos do microswitch com os furos do suporte, como no diagrama, e coloque dois parafusos M2,5×16. Empurre o fio do microswitch para dentro do suporte, até a capa do fio ficar toda dentro. Prenda o fio com a presilha e fixe com um parafuso autoatarraxante M2×8.",
                 images: M(23, 24, 25),
             },
             {
                 num: 14, group: "Ejetor frontal",
                 title: "Prepare e instale o braço do servo",
-                text: "Pegue o braço (horn) do servo e corte com alicate diagonal os três furos da frente, deixando a ponta arredondada ou em V. Instale o braço no servo, como no diagrama, no ponto mais baixo do braço ejetor, garantindo que fiquem paralelos, e fixe com os parafusos M2 do kit do servo.",
+                text: "Pegue o braço (horn) do servo e corte com alicate diagonal os três furos da frente, deixando a ponta arredondada ou em V. Instale o braço no servo, como no diagrama, no ponto mais baixo do braço ejetor, com os dois paralelos entre si, e fixe com os parafusos M2 do kit do servo.",
                 warn: "Se errar o corte, corte outro braço do servo no mesmo comprimento e substitua.",
                 images: M(26, 27),
             },
@@ -202,7 +202,7 @@ const SECTIONS = [
             {
                 num: 20, group: "Magazine",
                 title: "Ímãs de atração dos capturadores",
-                text: "Pegue dois ímãs D10H3 e deixe-os atraírem o capturador, com o lado de atração para fora, no bolso lateral do magazine. O ideal: o capturador fica atraído em ângulo para cima; pressionado até a horizontal, sobe sozinho ao soltar. Se o ímã ficar invertido, retire-o por baixo ou inverta os ímãs 30×20×10 para se atraírem. Repita no outro lado do magazine.",
+                text: "Coloque dois ímãs D10H3 no bolso lateral do magazine, com o lado de atração para fora, de modo que atraiam o capturador. Resultado certo: o capturador fica atraído em ângulo para cima e, pressionado até a horizontal, sobe sozinho ao soltar. Se o ímã ficar invertido, retire-o por baixo ou inverta os ímãs 30×20×10 para se atraírem. Repita no outro lado do magazine.",
                 images: M(38, 39),
             },
             {
@@ -254,7 +254,7 @@ const SECTIONS = [
             {
                 num: 27, group: "Microswitch",
                 title: "Suporte do microswitch no topo",
-                text: "Encaixe o suporte do microswitch no topo da impressora como na foto, garantindo que as duas saliências internas do suporte correspondam aos parafusos da impressora.",
+                text: "Encaixe o suporte do microswitch no topo da impressora como na foto. As duas saliências internas do suporte devem se encaixar nos parafusos da impressora.",
                 images: M(62, 63),
             },
             {
@@ -297,7 +297,7 @@ const SECTIONS = [
             {
                 num: 34, group: "Cabos",
                 title: "Cabeamento final",
-                text: "Passe o cabo de energia pelo furo na lateral do magazine e conecte na porta AMS, garantindo que todos os cabos fiquem SEMPRE por baixo do chicote da mesa aquecida. Use os clipes adesivos (WCL) para prender o chicote ao corpo da máquina, como na foto. Prenda o fio do microswitch com duas abraçadeiras. A instalação física está completa.",
+                text: "Passe o cabo de energia pelo furo na lateral do magazine e conecte na porta AMS. Todos os cabos precisam ficar SEMPRE por baixo do chicote da mesa aquecida. Use os clipes adesivos (WCL) para prender o chicote ao corpo da máquina, como na foto. Prenda o fio do microswitch com duas abraçadeiras. A instalação física está completa.",
                 images: M(83, 84, 85, 86),
             },
         ],
@@ -363,7 +363,7 @@ const SECTIONS = [
             { title: "Importe os arquivos", text: "Clique em Importar (ou arraste) e selecione todos os .gcode.3mf que você salvou.", images: W(4) },
             { title: "Monte a fila", text: "Arraste os cartões para definir a ordem de impressão, ajuste as repetições de cada placa e, se quiser, o número de repetições da fila completa.", images: [] },
             { title: "Gere o arquivo final", text: "Clique em Gerar arquivo 3MF e salve o resultado. Ele contém todas as placas com a rotina de troca injetada entre elas.", images: [] },
-            { title: "Imprima pelo Bambu Studio", text: "Abra o arquivo gerado no Bambu Studio, selecione a impressora e mande imprimir como de costume.", warn: "Às vezes o Bambu Studio trava ao abrir um G-code que ele mesmo gerou; é conhecido e normal. Apenas abra de novo.", images: W(5) },
+            { title: "Imprima pelo Bambu Studio", text: "Abra o arquivo gerado no Bambu Studio, selecione a impressora e mande imprimir como de costume.", warn: "Às vezes o Bambu Studio trava ao abrir o arquivo mesclado. É um bug conhecido e inofensivo: abra o arquivo de novo e siga normalmente.", images: W(5) },
             { title: "Dica: monitore de longe", text: "Antes de iniciar, confirme que há placas suficientes no magazine. Se possível, instale uma webcam para acompanhar a impressora à distância.", images: [] },
             { title: "Compatibilidade com outros sistemas", text: "Todo sistema de troca de placa acionado pelo ponto mais alto do eixo Z funciona pelo mesmo princípio, seja com atuador mecânico ou servo elétrico. Você pode usar este aplicativo com outros kits, como o Automatic Plate Changer para Bambu Lab A1 de Nicolai Clausen (gratuito no Printables.com), ajustando a rotina de ejeção na tela do aplicativo.", images: [] },
         ],

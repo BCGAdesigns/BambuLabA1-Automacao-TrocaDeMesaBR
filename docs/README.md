@@ -18,7 +18,7 @@ Reescrita em português brasileiro, com interface renovada, do software original
 5. Se quiser, defina quantas vezes a fila completa deve se repetir.
 6. Clique em **Gerar arquivo 3MF** e imprima o arquivo resultante.
 
-> ⚠ **Acompanhe presencialmente o primeiro ciclo de troca.** A rotina de
+> ⚠ **Acompanhe de perto o primeiro ciclo de troca.** A rotina de
 > ejeção movimenta a mesa até os limites do eixo Y com os endstops de software
 > desativados (`M211`). Confirme que o seu kit TL-Swap está montado e calibrado
 > conforme o manual antes de deixar a impressora sozinha.
@@ -27,9 +27,9 @@ Reescrita em português brasileiro, com interface renovada, do software original
 
 - O app abre cada `.gcode.3mf` (é um ZIP) e lê `Metadata/model_settings.config`
   e `Metadata/slice_info.config` para listar placas, tempos e filamentos.
-- Na exportação, os G-codes das placas são concatenados na ordem da fila.
-  Após o marcador `set_gcode_claim_speed_level : 0` de cada placa, a **rotina
-  de ejeção** (bloco G-code editável na interface) é injetada.
+- Na exportação, o app concatena os G-codes na ordem da fila e injeta a
+  **rotina de ejeção** (bloco G-code editável na interface) após o marcador
+  `set_gcode_claim_speed_level : 0` de cada placa.
 - O arquivo final recebe `plate_1.gcode` mesclado, hash MD5 recalculado e
   metadados ajustados para aparecer como uma única placa no Bambu Studio.
 
