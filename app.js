@@ -108,6 +108,7 @@ const I18N = {
         previewLoops: (n) => `Fila completa repetida ${n}×`,
         previewTotalSize: (kb) => `Tamanho total do G-code: ${kb} KB`,
         mix: "mistura",
+        tutorialLink: "Tutorial de uso",
     },
     en: {
         appTitle: "Automatic Bed Swap",
@@ -144,6 +145,7 @@ const I18N = {
         previewLoops: (n) => `Full queue repeated ${n}×`,
         previewTotalSize: (kb) => `Total G-code size: ${kb} KB`,
         mix: "mix",
+        tutorialLink: "User guide",
     },
     zh: {
         appTitle: "自动换盘",
@@ -180,6 +182,7 @@ const I18N = {
         previewLoops: (n) => `整个队列重复 ${n}×`,
         previewTotalSize: (kb) => `G-code 总大小：${kb} KB`,
         mix: "混合",
+        tutorialLink: "使用教程",
     },
 };
 
