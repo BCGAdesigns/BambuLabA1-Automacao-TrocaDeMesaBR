@@ -7,7 +7,7 @@
 
 "use strict";
 
-const IMG = (key, n) => `tutorial/${key}/${key}_${String(n).padStart(2, "0")}.jpg`;
+const IMG = (key, n) => `${key}/${key}_${String(n).padStart(2, "0")}.jpg`;
 const M = (...nums) => nums.map((n) => IMG("manual", n));
 const W = (...nums) => nums.map((n) => IMG("workflow", n));
 
@@ -22,7 +22,7 @@ const SECTIONS = [
             <p>O <strong>TL-Swap</strong> é um kit da Triangle Lab que permite à sua Bambu Lab A1
             <strong>trocar a placa de impressão sozinha</strong>: ao final de cada peça, a mesa ejeta
             a placa pronta e puxa uma placa vazia do magazine traseiro. Combinado com o
-            <a href="index.html">aplicativo de troca automática</a>, você monta uma fila de impressões
+            <a href="../app/index.html">aplicativo de troca automática</a>, você monta uma fila de impressões
             que roda por horas ou dias sem intervenção, ideal para pequenas produções e print farms.</p>
             <p>O kit usa acionamento eletrônico: a placa controladora se conecta na porta AMS da A1
             <strong>apenas para obter energia</strong> (consumo mínimo) e tem proteção contra inversão
@@ -329,6 +329,26 @@ const SECTIONS = [
         ],
     },
     {
+        id: "arquivos",
+        nav: "Arquivos e vídeos",
+        title: "Arquivos do kit e vídeos de referência",
+        html: `
+            <p><strong>Vídeos oficiais</strong> (legendas em português em breve):</p>
+            <p><em>Demonstração da troca automática:</em></p>
+            <video controls preload="none" style="width:100%;max-width:720px;border-radius:10px;border:1px solid var(--border)" src="../videos/demo-troca-automatica.mp4"></video>
+            <p><em>Verificação pré-impressão (preflight check):</em></p>
+            <video controls preload="none" style="width:100%;max-width:720px;border-radius:10px;border:1px solid var(--border)" src="../videos/preflight-check.mp4"></video>
+            <p style="margin-top:18px"><strong>Downloads:</strong></p>
+            <p>
+                <a class="cta-app" href="../A1-auto-swap-teste.3mf" download>Arquivo de teste A1 auto-swap (.3mf)</a><br>
+                <a class="cta-app" href="../gcode-troca-de-placa-A1.txt" download>Rotina G-code de troca de placa (.txt)</a><br>
+                <a class="cta-app" href="../arquivos/Manuais-originais-TLSwap-EN.pdf" download>Manuais originais Triangle Lab compilados em um único PDF (inglês, 98 páginas)</a>
+            </p>
+            <p class="hint">O arquivo de teste executa um ciclo de troca sem imprimir nada: use-o no passo 35 da instalação.
+            A rotina G-code é a mesma embutida no aplicativo, disponível aqui para consulta ou edição manual.</p>
+        `,
+    },
+    {
         id: "fluxo",
         nav: "Fluxo de impressão",
         title: "Fluxo de impressão contínua com o aplicativo",
@@ -345,6 +365,7 @@ const SECTIONS = [
             { title: "Gere o arquivo final", text: "Clique em Gerar arquivo 3MF e salve o resultado. Ele contém todas as placas com a rotina de troca injetada entre elas.", images: [] },
             { title: "Imprima pelo Bambu Studio", text: "Abra o arquivo gerado no Bambu Studio, selecione a impressora e mande imprimir como de costume.", warn: "Às vezes o Bambu Studio trava ao abrir um G-code que ele mesmo gerou; é conhecido e normal. Apenas abra de novo.", images: W(5) },
             { title: "Dica: monitore de longe", text: "Antes de iniciar, confirme que há placas suficientes no magazine. Se possível, instale uma webcam para acompanhar a impressora à distância.", images: [] },
+            { title: "Compatibilidade com outros sistemas", text: "Todo sistema de troca de placa acionado pelo ponto mais alto do eixo Z funciona pelo mesmo princípio, seja com atuador mecânico ou servo elétrico. Você pode usar este aplicativo com outros kits, como o Automatic Plate Changer para Bambu Lab A1 de Nicolai Clausen (gratuito no Printables.com), ajustando a rotina de ejeção na tela do aplicativo.", images: [] },
         ],
     },
 ];

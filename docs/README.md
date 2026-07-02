@@ -35,13 +35,17 @@ Reescrita em português brasileiro, com interface renovada, do software original
 
 ## Estrutura
 
-| Arquivo | Função |
+| Caminho | Função |
 |---|---|
-| `index.html` | Estrutura da página |
-| `style.css` | Estilo (tema claro, acento verde Bambu) |
-| `app.js` | Toda a lógica: parse do 3MF, fila, injeção de G-code, MD5, export |
-| `vendor/jszip.min.js` | JSZip 3.10.1 (leitura/escrita de ZIP) |
-| `vendor/spark-md5.min.js` | SparkMD5 3.0.2 (hash do G-code) |
+| `A1-tomation_BCGA.exe` | Atalho executável: abre o app em janela própria |
+| `A1-auto-swap-teste.3mf` | Ciclo de troca sem impressão, para testar o hardware |
+| `gcode-troca-de-placa-A1.txt` | Rotina G-code de ejeção da placa |
+| `videos/` | Vídeos oficiais (demo e preflight check) |
+| `app/` | Aplicativo: index.html, app.js, style.css, ícones e bibliotecas (JSZip 3.10.1, SparkMD5 3.0.2) |
+| `app/A1-tomation_BCGA.bat` | Lançador alternativo em lote |
+| `tutorial/` | Tutorial de uso interativo com imagens dos manuais |
+| `arquivos/` | Manuais originais Triangle Lab compilados em PDF único |
+| `docs/` | Este README |
 
 Sem build, sem dependências de servidor - funciona offline, direto do
 sistema de arquivos.
