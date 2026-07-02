@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troca Automática de Mesa - Bambu Lab A1</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="vendor/jszip.min.js"></script>
+    <script src="vendor/spark-md5.min.js"></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">⟳</span>
+            <div>
+                <h1 data-i18n="appTitle">Troca Automática de Mesa</h1>
+                <p class="subtitle">
+                    <a href="https://bcga.shop" target="_blank" rel="noopener" class="subtitle-link">
+                        <span data-i18n="appSubtitle">Software refeito por BCGA · Automação Triangle Lab TL-Swap para Bambu Lab A1</span>
+                    </a>
+                </p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <select id="lang_select" title="Idioma / Language / 语言">
+                <option value="pt">Português (BR)</option>
+                <option value="en">English</option>
+                <option value="zh">中文</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <!-- Zona de importação -->
+        <section id="drop_zone" class="drop-zone">
+            <div class="drop-zone-inner">
+                <span class="drop-icon">📂</span>
+                <p class="drop-title" data-i18n="dropTitle">Arraste arquivos .gcode.3mf aqui</p>
+                <p class="drop-hint" data-i18n="dropHint">ou clique para selecionar (arquivos fatiados no Bambu Studio)</p>
+            </div>
+        </section>
+        <input type="file" id="file_input" class="hidden" accept=".3mf,.gcode" multiple>
+
+        <!-- Fila de placas -->
+        <section id="queue_section" class="card hidden">
+            <h2 data-i18n="queueTitle">Fila de impressão</h2>
+            <p class="hint" data-i18n="queueHint">Arraste os cartões para reordenar. Defina as repetições de cada placa (0 = pular).</p>
+            <ol id="plate_list"></ol>
+        </section>
+
+        <!-- Estatísticas -->
+        <section id="stats_section" class="card hidden">
+            <h2 data-i18n="statsTitle">Resumo</h2>
+            <div class="stats-grid">
+                <div class="stat">
+                    <span class="stat-label" data-i18n="statTime">Tempo total</span>
+                    <span class="stat-value" id="total_time">-</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label" data-i18n="statPlates">Placas</span>
+                    <span class="stat-value" id="used_plates">-</span>
+                </div>
+                <div class="stat stat-wide">
+                    <span class="stat-label" data-i18n="statFilament">Consumo de filamento</span>
+                    <div id="filament_total" class="filament-total"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configurações de exportação -->
+        <section id="export_section" class="card hidden">
+            <h2 data-i18n="exportTitle">Exportação</h2>
+            <div class="export-grid">
+                <div class="field">
+                    <label for="file_name" data-i18n="fieldFileName">Nome do arquivo</label>
+                    <div class="filename-row">
+                        <input id="file_name" type="text" autocomplete="off" placeholder="arquivo_saida">
+                        <span class="filename-suffix">.TrocaAutomatica.3mf</span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="loops" data-i18n="fieldLoops">Repetições da fila completa</label>
+                    <input id="loops" type="number" min="1" max="9999" step="1" value="1">
+                </div>
+            </div>
+
+            <details class="gcode-editor">
+                <summary data-i18n="gcodeSummary">Rotina de ejeção da placa (G-code) - avançado</summary>
+                <p class="hint" data-i18n="gcodeHint">Sequência executada ao final de cada placa para ejetar a peça e reposicionar a mesa. Ajuste apenas se o seu kit TL-Swap exigir cursos ou velocidades diferentes.</p>
+                <textarea id="swap_gcode" rows="16" spellcheck="false"></textarea>
+                <button id="gcode_reset" class="btn btn-ghost" data-i18n="gcodeReset">Restaurar padrão A1</button>
+            </details>
+
+            <div id="warnings" class="warnings"></div>
+
+            <div class="actions">
+                <button id="btn_reset" class="btn btn-secondary" data-i18n="btnReset">Recomeçar</button>
+                <button id="btn_preview" class="btn btn-secondary" data-i18n="btnPreview">Pré-visualizar G-code</button>
+                <button id="btn_export" class="btn btn-primary" data-i18n="btnExport">Gerar arquivo 3MF</button>
+            </div>
+            <div id="progress_bar" class="progress hidden"><div id="progress_scale"></div></div>
+        </section>
+
+        <!-- Pré-visualização -->
+        <dialog id="preview_dialog">
+            <div class="dialog-head">
+                <h2 data-i18n="previewTitle">Pré-visualização do G-code final</h2>
+                <button id="preview_close" class="btn btn-ghost">✕</button>
+            </div>
+            <pre id="preview_content"></pre>
+        </dialog>
+
+        <div id="err"></div>
+    </main>
+
+    <footer>
+        <p data-i18n="footerNote">Software livre e gratuito. Baseado no A1-SWAP (suxinyu1) e no kit TL-Swap. Use por sua conta e risco - confira o primeiro ciclo de troca presencialmente.</p>
+        <p><a href="https://github.com/BCGAdesigns/BambuLabA1-Automacao-TrocaDeMesaBR" target="_blank" rel="noopener">GitHub</a></p>
+    </footer>
+
+    <!-- Modelo de cartão de placa (clonado via JS) -->
+    <template id="plate_template">
+        <li class="plate-card" draggable="true">
+            <img class="p_icon" alt="">
+            <div class="p_body">
+                <div class="p_title">
+                    <span class="f_id"></span>
+                    <span class="p_name"></span>
+                </div>
+                <span class="f_name"></span>
+                <div class="p_meta">
+                    <span class="p_time"></span>
+                </div>
+                <div class="p_filaments"></div>
+            </div>
+            <div class="p_controls">
+                <label data-i18n="plateRepeats">Repetições</label>
+                <input class="p_rep" type="number" min="0" max="9999" step="1" value="1">
+            </div>
+        </li>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
